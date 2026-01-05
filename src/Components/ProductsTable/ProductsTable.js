@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./ProductsTable.css";
+import DeleteModal from "../DeleteModal/DeleteModal";
 
 
 export default function ProductsTable() {
@@ -48,7 +49,7 @@ export default function ProductsTable() {
           </tr>
         </tbody>
       </table>
-     
+     <DeleteModal/>
     
     </>
   );
