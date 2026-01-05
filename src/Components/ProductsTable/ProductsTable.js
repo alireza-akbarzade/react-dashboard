@@ -4,6 +4,20 @@ import DeleteModal from "../DeleteModal/DeleteModal";
 
 
 export default function ProductsTable() {
+  const [isShowDeleteModal, setIsShowDeleteModal] = useState(false);
+  
+
+
+
+   const deleteModalCancelAction = () => {
+    console.log("مدال کنسل شد");
+    setIsShowDeleteModal(false);
+  };
+
+  const deleteModalSubmitAction = () => {
+    console.log("مدال تایید شد");
+    setIsShowDeleteModal(false);
+  };
   
   return (
     <>
@@ -38,19 +52,24 @@ export default function ProductsTable() {
               </button>
               <button
                 className="products-table-btn"
-                
+                onClick={() => setIsShowDeleteModal(true)}
               >
                 حذف
               </button>
               <button className="products-table-btn"
+              
                 
               >ویرایش</button>
             </td>
           </tr>
         </tbody>
       </table>
-     <DeleteModal/>
-    
+  {isShowDeleteModal && (
+        <DeleteModal
+          submitAction={deleteModalSubmitAction}
+          cancelAction={deleteModalCancelAction}
+        />
+      )}
     </>
   );
 }
