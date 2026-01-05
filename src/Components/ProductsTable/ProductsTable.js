@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import "./ProductsTable.css";
 import DeleteModal from "../DeleteModal/DeleteModal";
+import DetailsModal from "../DetailsModal/DetailsModal";
 
 
 export default function ProductsTable() {
   const [isShowDeleteModal, setIsShowDeleteModal] = useState(false);
+  const [isshowdetail,setIsshowdetails]=useState(false)
   
 
 
@@ -46,6 +48,7 @@ export default function ProductsTable() {
             <td>
               <button
                 className="products-table-btn"
+                onClick={()=>setIsshowdetails(true)}
               
               >
                 جزییات
@@ -70,6 +73,10 @@ export default function ProductsTable() {
           cancelAction={deleteModalCancelAction}
         />
       )}
+
+   
+  <DetailsModal/>
+
     </>
   );
 }
