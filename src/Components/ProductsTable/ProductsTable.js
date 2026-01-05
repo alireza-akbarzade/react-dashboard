@@ -6,7 +6,8 @@ import DetailsModal from "../DetailsModal/DetailsModal";
 
 export default function ProductsTable() {
   const [isShowDeleteModal, setIsShowDeleteModal] = useState(false);
-  const [isshowdetail,setIsshowdetails]=useState(false)
+  const [isShowDetailsModal, setIsShowDetailsModal] = useState(false);
+  
   
 
 
@@ -20,6 +21,11 @@ export default function ProductsTable() {
     console.log("مدال تایید شد");
     setIsShowDeleteModal(false);
   };
+
+  const closeDetailsmodal = () => {
+    setIsShowDetailsModal(false)
+    console.log('مدال جزییات بسته شد');
+  }
   
   return (
     <>
@@ -48,7 +54,7 @@ export default function ProductsTable() {
             <td>
               <button
                 className="products-table-btn"
-                onClick={()=>setIsshowdetails(true)}
+                onClick={()=>setIsShowDetailsModal(true)}
               
               >
                 جزییات
@@ -73,9 +79,11 @@ export default function ProductsTable() {
           cancelAction={deleteModalCancelAction}
         />
       )}
+{
+  isShowDetailsModal &&
+  <DetailsModal onHide={closeDetailsmodal}/>
 
-   
-  <DetailsModal/>
+}
 
     </>
   );

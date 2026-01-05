@@ -1,9 +1,19 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import "./DetailsModal.css"
 
-export default function DetailsModal() {
+export default function DetailsModal({onHide}) {
+
+useEffect(()=>{
+    const chekkey=(event)=>{
+        console.log(event);
+        
+        if(event.keyCode==27){onHide()}
+    }
+    window.addEventListener('keydown',chekkey)
+
+    return ()=> window.removeEventListener('keydown',chekkey)
+})
   return (
- 
       <div className="details-modal modal-parent active">
         <table className="cms-table">
           <thead>
