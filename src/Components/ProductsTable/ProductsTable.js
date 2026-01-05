@@ -2,12 +2,13 @@ import React, { useState } from "react";
 import "./ProductsTable.css";
 import DeleteModal from "../DeleteModal/DeleteModal";
 import DetailsModal from "../DetailsModal/DetailsModal";
-
+import EditModal from './../EditModal/EditModal'
+import {AiOutlineDollarCircle} from 'react-icons/ai'
 
 export default function ProductsTable() {
   const [isShowDeleteModal, setIsShowDeleteModal] = useState(false);
   const [isShowDetailsModal, setIsShowDetailsModal] = useState(false);
-  
+    const [isShowEditModal, setIsShowEditModal] = useState(false);
   
 
 
@@ -25,6 +26,10 @@ export default function ProductsTable() {
   const closeDetailsmodal = () => {
     setIsShowDetailsModal(false)
     console.log('مدال جزییات بسته شد');
+  }
+  const updateProductInfos = (event) => {
+    event.preventDefault()
+    console.log('محصول ویرایش شد');
   }
   
   return (
@@ -66,7 +71,7 @@ export default function ProductsTable() {
                 حذف
               </button>
               <button className="products-table-btn"
-              
+                onClick={() => setIsShowEditModal(true)}
                 
               >ویرایش</button>
             </td>
@@ -84,7 +89,39 @@ export default function ProductsTable() {
   <DetailsModal onHide={closeDetailsmodal}/>
 
 }
+ {isShowEditModal && <EditModal
+        onClose={() => setIsShowEditModal(false)}
+        onSubmit={updateProductInfos}
+      >
 
+        <div className="edit-proructs-form-group">
+          <span>
+            <AiOutlineDollarCircle />
+          </span>
+          <input type="text" placeholder="عنوان جدید را وارد کنید" className="edit-product-input" />
+        </div>
+        <div className="edit-proructs-form-group">
+          <span>
+            <AiOutlineDollarCircle />
+          </span>
+          <input type="text" placeholder="عنوان جدید را وارد کنید" className="edit-product-input" />
+        </div>
+        <div className="edit-proructs-form-group">
+          <span>
+            <AiOutlineDollarCircle />
+          </span>
+          <input type="text" placeholder="عنوان جدید را وارد کنید" className="edit-product-input" />
+        </div>
+        <div className="edit-proructs-form-group">
+          <span>
+            <AiOutlineDollarCircle />
+          </span>
+          <input type="text" placeholder="عنوان جدید را وارد کنید" className="edit-product-input" />
+        </div>
+
+      </EditModal>}
     </>
   );
 }
+
+
