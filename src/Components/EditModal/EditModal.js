@@ -24,6 +24,7 @@ export default function EditModal({ children, onClose, onSubmit }) {
         {children}
 
         <button className="edit-form-submit" onClick={onSubmit}>ثبت اطلاعات جدید</button>
+          <p style={{marginTop:"10px"}}  >❌press esc to exit❌</p>
       </form>
     </div>
   );

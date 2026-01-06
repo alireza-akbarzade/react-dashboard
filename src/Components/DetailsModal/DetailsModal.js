@@ -1,20 +1,25 @@
 import React, { useEffect } from 'react'
 import "./DetailsModal.css"
 
-export default function DetailsModal({onHide}) {
+export default function DetailsModal({ onHide }) {
 
-useEffect(()=>{
-    const chekkey=(event)=>{
-        console.log(event);
-        
-        if(event.keyCode==27){onHide()}
+  useEffect(() => {
+    const chekkey = (event) => {
+      console.log(event);
+
+      if (event.keyCode == 27) { onHide() }
     }
-    window.addEventListener('keydown',chekkey)
+    window.addEventListener('keydown', chekkey)
 
-    return ()=> window.removeEventListener('keydown',chekkey)
-})
+    return () => window.removeEventListener('keydown', chekkey)
+  })
   return (
+    
+
       <div className="details-modal modal-parent active">
+        
+          <p  >❌press esc to exit❌</p>
+        
         <table className="cms-table">
           <thead>
             <tr>
@@ -32,7 +37,9 @@ useEffect(()=>{
             </tr>
           </tbody>
         </table>
+
       </div>
-    
+
+  
   )
 }
