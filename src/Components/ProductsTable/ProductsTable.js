@@ -1,19 +1,33 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./ProductsTable.css";
 import DeleteModal from "../DeleteModal/DeleteModal";
 import DetailsModal from "../DetailsModal/DetailsModal";
 import EditModal from './../EditModal/EditModal'
-import {AiOutlineDollarCircle} from 'react-icons/ai'
+import { AiOutlineDollarCircle } from 'react-icons/ai'
 
 export default function ProductsTable() {
   const [isShowDeleteModal, setIsShowDeleteModal] = useState(false);
   const [isShowDetailsModal, setIsShowDetailsModal] = useState(false);
-    const [isShowEditModal, setIsShowEditModal] = useState(false);
-  
+  const [isShowEditModal, setIsShowEditModal] = useState(false);
+  const [allProducts, setAllProducts] = useState([]);
+
+  useEffect(() => {
+    getAllProducts();
+  }, [])
+
+  const getAllProducts = () => {
+    fetch("http://localhost:8000/api/products/")
+      .then((res) => res.json())
+      .then((products) => {
+console.log(products);
+
+        setAllProducts(products)}
+      );
+  };
 
 
 
-   const deleteModalCancelAction = () => {
+  const deleteModalCancelAction = () => {
     console.log("مدال کنسل شد");
     setIsShowDeleteModal(false);
   };
@@ -31,7 +45,7 @@ export default function ProductsTable() {
     event.preventDefault()
     console.log('محصول ویرایش شد');
   }
-  
+
   return (
     <>
       <table className="products-table">
@@ -45,51 +59,55 @@ export default function ProductsTable() {
         </thead>
 
         <tbody>
-          <tr className="products-table-tr">
-            <td>
-              <img
-                src="/image/oil.jpeg"
-                alt="oil image"
-                className="products-table-img"
-              />
-            </td>
-            <td>روغن سرخ کردنی</td>
-            <td>92000 تومان</td>
-            <td>82</td>
-            <td>
-              <button
-                className="products-table-btn"
-                onClick={()=>setIsShowDetailsModal(true)}
-              
-              >
-                جزییات
-              </button>
-              <button
-                className="products-table-btn"
-                onClick={() => setIsShowDeleteModal(true)}
-              >
-                حذف
-              </button>
-              <button className="products-table-btn"
-                onClick={() => setIsShowEditModal(true)}
-                
-              >ویرایش</button>
-            </td>
-          </tr>
+          {
+            allProducts.map((product) => (
+              <tr key={product.id} className="products-table-tr">
+                <td>
+                  <img
+                    src={product.img}
+                    alt="sky"
+                    className="products-table-img"
+                  />
+                </td>
+                <td>{product.title}</td>
+                <td>{product.price}</td>
+                <td>{product.count}</td>
+                <td>
+                  <button
+                    className="products-table-btn"
+                    onClick={() => setIsShowDetailsModal(true)}
+
+                  >
+                    جزییات
+                  </button>
+                  <button
+                    className="products-table-btn"
+                    onClick={() => setIsShowDeleteModal(true)}
+                  >
+                    حذف
+                  </button>
+                  <button className="products-table-btn"
+                    onClick={() => setIsShowEditModal(true)}
+
+                  >ویرایش</button>
+                </td>
+              </tr>
+            ))
+          }
         </tbody>
       </table>
-  {isShowDeleteModal && (
+      {isShowDeleteModal && (
         <DeleteModal
           submitAction={deleteModalSubmitAction}
           cancelAction={deleteModalCancelAction}
         />
       )}
-{
-  isShowDetailsModal &&
-  <DetailsModal onHide={closeDetailsmodal}/>
+      {
+        isShowDetailsModal &&
+        <DetailsModal onHide={closeDetailsmodal} />
 
-}
- {isShowEditModal && <EditModal
+      }
+      {isShowEditModal && <EditModal
         onClose={() => setIsShowEditModal(false)}
         onSubmit={updateProductInfos}
       >
